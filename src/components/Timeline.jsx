@@ -1,151 +1,138 @@
-import React, { useRef, useState } from 'react';
-import GlassCard from './GlassCard';
-import { timelineData } from '../data/content';
-import { Briefcase, GraduationCap, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { useLanguage } from '../i18n/useLanguage';
+import {
+  GraduationCap,
+  Bot,
+  Building2,
+  Cpu,
+  Eye,
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  Calendar
+} from 'lucide-react';
+
+const MILESTONE_VISUALS = [
+  { icon: <GraduationCap size={22} />, color: '#38bdf8', shortLabel: 'UERN • LAR' },
+  { icon: <Bot size={22} />, color: '#a855f7', shortLabel: 'RPA & API' },
+  { icon: <Building2 size={22} />, color: '#34d399', shortLabel: 'SETHAS / RN' },
+  { icon: <Cpu size={22} />, color: '#818cf8', shortLabel: 'UERN • IoT' },
+  { icon: <Eye size={22} />, color: '#f59e0b', shortLabel: 'YOLO & UI/UX' }
+];
 
 const Timeline = () => {
-  const trackRef = useRef(null);
-  const cardRefs = useRef([]);
+  const { t, content } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const scrollToMilestone = (index) => {
-    const clamped = Math.max(0, Math.min(timelineData.length - 1, index));
-    setActiveIndex(clamped);
-    const targetCard = cardRefs.current[clamped];
-    if (targetCard && trackRef.current) {
-      const container = trackRef.current;
-      const targetLeft =
-        targetCard.offsetLeft - Math.max(0, (container.clientWidth - targetCard.clientWidth) / 2);
-      container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-    }
-  };
+  const items = content.timeline;
+  const activeItem = items[activeIndex] || items[0];
+  const activeVisual = MILESTONE_VISUALS[activeIndex] || MILESTONE_VISUALS[0];
 
-  const handleScrollBy = (direction) => {
-    scrollToMilestone(activeIndex + direction);
+  const handleStep = (delta) => {
+    setActiveIndex((prev) => Math.max(0, Math.min(items.length - 1, prev + delta)));
   };
 
   return (
-    <section id="jornada" className="section-band section-timeline">
+    <section id="jornada" className="section-band section-timeline section-timeline-compact">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Trajetória</span>
-          <h2 className="section-title">Experiência &amp; Formação</h2>
-          <p className="section-subtitle">
-            Evolução acadêmica e profissional entre desenvolvimento de software, pesquisa científica e sistemas embarcados.
-          </p>
+        <div className="section-header tech-compact-header">
+          <span className="section-eyebrow">{t.timeline.eyebrow}</span>
+          <h2 className="section-title">{t.timeline.title}</h2>
+          <p className="section-subtitle">{t.timeline.subtitle}</p>
         </div>
 
-        {/* Barra de navegação horizontal da linha do tempo */}
-        <div className="htimeline-controls">
-          <div className="htimeline-pills" role="tablist" aria-label="Marcos da linha do tempo">
-            {timelineData.map((item, idx) => (
-              <button
-                key={idx}
-                type="button"
-                role="tab"
-                aria-selected={activeIndex === idx}
-                className={`htimeline-pill ${activeIndex === idx ? 'active' : ''}`}
-                onClick={() => scrollToMilestone(idx)}
-              >
-                <span className="htimeline-pill-num">0{idx + 1}</span>
-                <span>{item.year}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="htimeline-arrows">
-            <button
-              type="button"
-              className="htimeline-arrow-btn"
-              onClick={() => handleScrollBy(-1)}
-              disabled={activeIndex === 0}
-              aria-label="Marco anterior"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              className="htimeline-arrow-btn"
-              onClick={() => handleScrollBy(1)}
-              disabled={activeIndex === timelineData.length - 1}
-              aria-label="Próximo marco"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        </div>
-
-        {/* Trilho horizontal com linha contínua, nós e cards */}
-        <div className="htimeline-scroll" ref={trackRef}>
-          <div className="htimeline-track">
-            {timelineData.map((item, index) => {
-              const isActive = activeIndex === index;
+        <div className="ctimeline-shell">
+          {/* Interactive Icon Rail */}
+          <div className="ctimeline-rail" role="tablist" aria-label={t.timeline.milestonesAria}>
+            <span className="ctimeline-rail-line" aria-hidden="true" />
+            {items.map((item, idx) => {
+              const visual = MILESTONE_VISUALS[idx] || MILESTONE_VISUALS[0];
+              const isActive = activeIndex === idx;
               return (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    cardRefs.current[index] = el;
-                  }}
-                  className={`htimeline-node-col ${isActive ? 'active' : ''}`}
-                  onClick={() => setActiveIndex(index)}
+                <button
+                  key={idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`ctimeline-node ${isActive ? 'active' : ''}`}
+                  style={{ '--node-color': visual.color }}
+                  onClick={() => setActiveIndex(idx)}
+                  title={`${item.year} — ${item.role}`}
                 >
-                  {/* Ano acima da linha horizontal */}
-                  <div className="htimeline-year-row">
-                    <span className="htimeline-year">{item.year}</span>
-                  </div>
-
-                  {/* Linha horizontal + ponto luminoso */}
-                  <div className="htimeline-axis">
-                    <span className="htimeline-dot" />
-                  </div>
-
-                  {/* Conector vertical até o card */}
-                  <div className="htimeline-stem" />
-
-                  <GlassCard
-                    className="htimeline-card"
-                    style={{
-                      borderColor: isActive
-                        ? 'rgba(56, 189, 248, 0.45)'
-                        : 'rgba(255, 255, 255, 0.08)',
-                      height: '100%',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      padding: '1.5rem'
-                    }}
-                  >
-                    <div>
-                      <div className="htimeline-card-meta">
-                        <span className="htimeline-type-badge">
-                          {item.type.includes('Profissional') || item.type.includes('Freelancer') ? (
-                            <Briefcase size={13} />
-                          ) : (
-                            <GraduationCap size={13} />
-                          )}
-                          {item.type}
-                        </span>
-                      </div>
-
-                      <h3 className="htimeline-role">{item.role}</h3>
-                      <p className="htimeline-org">{item.org}</p>
-                      <p className="htimeline-desc">{item.desc}</p>
-                    </div>
-
-                    {item.tags && (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '1rem' }}>
-                        {item.tags.map((tag, i) => (
-                          <span key={i} className="tech-chip">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </GlassCard>
-                </div>
+                  <span className="ctimeline-node-year">{item.year}</span>
+                  <span className="ctimeline-node-icon" aria-hidden="true">
+                    {visual.icon}
+                  </span>
+                  <span className="ctimeline-node-label">{visual.shortLabel}</span>
+                </button>
               );
             })}
           </div>
+
+          {/* Compact Spotlight Card for Active Milestone */}
+          {activeItem && (
+            <div
+              key={activeIndex}
+              className="ctimeline-detail-card"
+              style={{ '--node-color': activeVisual.color }}
+              role="tabpanel"
+            >
+              <div className="ctimeline-detail-top">
+                <div className="ctimeline-detail-heading">
+                  <div className="ctimeline-detail-badge-icon" aria-hidden="true">
+                    {activeVisual.icon}
+                  </div>
+                  <div>
+                    <div className="ctimeline-detail-meta">
+                      <span className="ctimeline-type-pill">
+                        {activeItem.isWork ? <Briefcase size={12} /> : <GraduationCap size={12} />}
+                        {activeItem.type}
+                      </span>
+                      <span className="ctimeline-year-pill">
+                        <Calendar size={12} />
+                        {activeItem.year}
+                      </span>
+                    </div>
+                    <h3 className="ctimeline-detail-role">{activeItem.role}</h3>
+                    <p className="ctimeline-detail-org">{activeItem.org}</p>
+                  </div>
+                </div>
+
+                <div className="htimeline-arrows">
+                  <button
+                    type="button"
+                    className="htimeline-arrow-btn"
+                    onClick={() => handleStep(-1)}
+                    disabled={activeIndex === 0}
+                    aria-label={t.timeline.prevMilestone}
+                  >
+                    <ChevronLeft size={17} />
+                  </button>
+                  <button
+                    type="button"
+                    className="htimeline-arrow-btn"
+                    onClick={() => handleStep(1)}
+                    disabled={activeIndex === items.length - 1}
+                    aria-label={t.timeline.nextMilestone}
+                  >
+                    <ChevronRight size={17} />
+                  </button>
+                </div>
+              </div>
+
+              <p className="ctimeline-detail-desc">{activeItem.desc}</p>
+
+              {activeItem.tags && (
+                <div className="ctimeline-detail-tags">
+                  {activeItem.tags.map((tag, i) => (
+                    <span key={i} className="tech-chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

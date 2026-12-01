@@ -1,75 +1,132 @@
-import React from 'react';
-import GlassCard from './GlassCard';
-import { skills } from '../data/content';
+import React, { useState } from 'react';
+import { useLanguage } from '../i18n/useLanguage';
+import { TECH_ITEMS, CATEGORY_SHORT_ICONS } from './TechIcons';
+import { MousePointerClick } from 'lucide-react';
 
 const TechStack = () => {
+  const { t, content } = useLanguage();
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [selectedTechId, setSelectedTechId] = useState(null);
+
+  const visibleTechs =
+    activeCategory === 'all'
+      ? TECH_ITEMS
+      : TECH_ITEMS.filter((item) => item.categoryIndex === activeCategory);
+
+  const selectedTech = TECH_ITEMS.find((item) => item.id === selectedTechId) || null;
+  const activeSkill =
+    selectedTech !== null
+      ? content.skills[selectedTech.categoryIndex]
+      : activeCategory !== 'all'
+        ? content.skills[activeCategory]
+        : null;
+
+  const handleCategoryClick = (catIdx) => {
+    setActiveCategory(catIdx);
+    if (catIdx !== 'all' && selectedTech && selectedTech.categoryIndex !== catIdx) {
+      setSelectedTechId(null);
+    }
+  };
+
+  const handleTechClick = (tech) => {
+    setSelectedTechId((prev) => (prev === tech.id ? null : tech.id));
+  };
+
   return (
-    <section id="tech" className="section-band section-tech">
+    <section id="tech" className="section-band section-tech section-tech-compact">
       <div className="container">
-      <div className="section-header">
-        <span className="section-eyebrow">Stack & Competências</span>
-        <h2 className="section-title">Tecnologias & Ferramentas</h2>
-        <p className="section-subtitle">
-          Atuação versátil conectando interfaces modernas, APIs distribuídas, inteligência artificial e hardware embarcado.
-        </p>
-      </div>
+        <div className="section-header tech-compact-header">
+          <span className="section-eyebrow">{t.tech.eyebrow}</span>
+          <h2 className="section-title">{t.tech.title}</h2>
+          <p className="section-subtitle">{t.tech.subtitle}</p>
+        </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '1.5rem'
-        }}
-      >
-        {skills.map((skill, index) => (
-          <GlassCard key={index} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div
-                  style={{
-                    color: '#38bdf8',
-                    background: 'rgba(56, 189, 248, 0.1)',
-                    border: '1px solid rgba(56, 189, 248, 0.25)',
-                    padding: '0.65rem',
-                    borderRadius: '12px',
-                    display: 'inline-flex'
-                  }}
+        {/* Compact Category Filter Pills */}
+        <div className="tech-cat-tabs" role="tablist" aria-label={t.tech.eyebrow}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === 'all'}
+            className={`tech-cat-pill ${activeCategory === 'all' ? 'active' : ''}`}
+            onClick={() => handleCategoryClick('all')}
+          >
+            <span>{t.tech.allTab}</span>
+          </button>
+
+          {content.skills.map((skill, idx) => (
+            <button
+              key={idx}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === idx}
+              className={`tech-cat-pill ${activeCategory === idx ? 'active' : ''}`}
+              onClick={() => handleCategoryClick(idx)}
+            >
+              <span className="tech-cat-icon">{CATEGORY_SHORT_ICONS[idx]}</span>
+              <span>{skill.category.split('&')[0].trim()}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Compact Interactive Icon Dock */}
+        <div className="tech-dock-surface">
+          <div className="tech-icon-grid">
+            {visibleTechs.map((tech) => {
+              const isSelected = selectedTechId === tech.id;
+              return (
+                <button
+                  key={tech.id}
+                  type="button"
+                  className={`tech-icon-tile ${isSelected ? 'selected' : ''}`}
+                  style={{ '--tech-color': tech.color }}
+                  onClick={() => handleTechClick(tech)}
+                  aria-pressed={isSelected}
+                  aria-label={tech.name}
+                  title={tech.name}
                 >
-                  {skill.icon}
+                  <span className="tech-tile-svg" aria-hidden="true">
+                    {tech.svg}
+                  </span>
+                  {isSelected && <span className="tech-tile-name">{tech.name}</span>}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Sleek Single-Bar Inspector */}
+          <div className={`tech-spotlight-bar ${activeSkill ? 'has-selection' : ''}`} aria-live="polite">
+            {activeSkill ? (
+              <>
+                <div className="tech-spotlight-main">
+                  {selectedTech && (
+                    <span
+                      className="tech-spotlight-badge"
+                      style={{ '--tech-color': selectedTech.color }}
+                    >
+                      <span className="tech-spotlight-icon">{selectedTech.svg}</span>
+                      <strong>{selectedTech.name}</strong>
+                    </span>
+                  )}
+                  <span className="tech-spotlight-cat">{activeSkill.category}</span>
+                  <span className="tech-spotlight-level">{activeSkill.level}</span>
                 </div>
-                <span
-                  style={{
-                    fontSize: '0.75rem',
-                    fontFamily: "'JetBrains Mono', monospace",
-                    color: '#a855f7',
-                    background: 'rgba(168, 85, 247, 0.12)',
-                    border: '1px solid rgba(168, 85, 247, 0.25)',
-                    padding: '0.2rem 0.65rem',
-                    borderRadius: '999px'
-                  }}
-                >
-                  {skill.level}
-                </span>
+                <p className="tech-spotlight-desc">{activeSkill.description}</p>
+                <div className="tech-spotlight-chips">
+                  {activeSkill.items.map((item, i) => (
+                    <span key={i} className="tech-chip">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="tech-spotlight-hint">
+                <MousePointerClick size={15} />
+                <span>{t.tech.clickHint}</span>
               </div>
-
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', color: '#f8fafc' }}>
-                {skill.category}
-              </h3>
-              <p style={{ fontSize: '0.92rem', color: '#94a3b8', marginBottom: '1.25rem' }}>
-                {skill.description}
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-              {skill.items.map((item, i) => (
-                <span key={i} className="tech-chip">
-                  {item}
-                </span>
-              ))}
-            </div>
-          </GlassCard>
-        ))}
-      </div>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );
