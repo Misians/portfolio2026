@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import GlassCard from './GlassCard';
 import { personalData } from '../data/content';
-import { Github, GitCommit, ExternalLink, Calendar, Star, GitFork } from 'lucide-react';
+import { GitCommit, ExternalLink, Calendar, Star, GitFork } from 'lucide-react';
 
 const NEON_COLORS = [
   'rgba(255, 255, 255, 0.05)', // level 0
@@ -114,10 +114,11 @@ const GithubActivity = () => {
   };
 
   return (
-    <section id="github" style={{ padding: '4.5rem 0' }}>
+    <section id="github" className="section-band section-github">
+      <div className="container">
       <div className="section-header">
         <span className="section-eyebrow">
-          <Github size={14} /> Open Source & Código
+          Open Source &amp; Código
         </span>
         <h2 className="section-title">Atividade no GitHub</h2>
         <p className="section-subtitle">
@@ -139,7 +140,7 @@ const GithubActivity = () => {
         <div className="gh-header">
           <div className="gh-header-left">
             <div className="gh-avatar-badge">
-              <Github size={22} color="#38bdf8" />
+              <GitCommit size={22} color="#34d399" />
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', color: '#f8fafc', marginBottom: '0.15rem' }}>
@@ -305,6 +306,7 @@ const GithubActivity = () => {
           </div>
         )}
       </GlassCard>
+      </div>
     </section>
   );
 };

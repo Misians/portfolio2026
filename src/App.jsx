@@ -9,17 +9,7 @@ import Timeline from './components/Timeline';
 import Publications from './components/Publications';
 import Contact from './components/Contact';
 import { personalData } from './data/content';
-import {
-  Sparkles,
-  Cpu,
-  FolderGit2,
-  Compass,
-  BookOpen,
-  Send,
-  Github,
-  Menu,
-  X
-} from 'lucide-react';
+import { Github, Menu, X } from 'lucide-react';
 
 function App() {
   const [activeSection, setActiveSection] = useState('sobre');
@@ -51,12 +41,12 @@ function App() {
   }, []);
 
   const navItems = [
-    { id: 'sobre', label: 'Sobre', icon: <Sparkles size={15} /> },
-    { id: 'tech', label: 'Stack', icon: <Cpu size={15} /> },
-    { id: 'projects', label: 'Projetos', icon: <FolderGit2 size={15} /> },
-    { id: 'github', label: 'GitHub', icon: <Github size={15} /> },
-    { id: 'jornada', label: 'Jornada', icon: <Compass size={15} /> },
-    { id: 'publicacoes', label: 'Artigos', icon: <BookOpen size={15} /> }
+    { id: 'sobre', label: 'Sobre' },
+    { id: 'tech', label: 'Stack' },
+    { id: 'projects', label: 'Projetos' },
+    { id: 'github', label: 'GitHub' },
+    { id: 'jornada', label: 'Jornada' },
+    { id: 'publicacoes', label: 'Artigos' }
   ];
 
   return (
@@ -64,11 +54,10 @@ function App() {
       {/* Fundo Animado de Rede Neural / Grafo */}
       <NeuralBackground />
 
-      {/* Navbar Limpa Sem Bordas Encaixotadas */}
+      {/* Navbar Limpa: apenas texto nos links + ícone único do GitHub */}
       <header className={`navbar-wrapper ${scrolled ? 'scrolled' : ''}`}>
         <div className="container">
           <nav className="navbar">
-            {/* Brand com Monograma & Status */}
             <a href="#sobre" className="brand-logo">
               <div className="brand-monogram">
                 <span>AK</span>
@@ -81,7 +70,7 @@ function App() {
               </div>
             </a>
 
-            {/* Links Centrais Limpos */}
+            {/* Links Centrais sem ícones nem emojis */}
             <div className="nav-dock">
               {navItems.map((item) => (
                 <a
@@ -90,13 +79,12 @@ function App() {
                   className={`nav-pill ${activeSection === item.id ? 'active' : ''}`}
                   onClick={() => setActiveSection(item.id)}
                 >
-                  {item.icon}
                   <span>{item.label}</span>
                 </a>
               ))}
             </div>
 
-            {/* Ações à Direita */}
+            {/* Ações à Direita: apenas o ícone do GitHub + CTA limpo */}
             <div className="nav-actions">
               <a
                 href={personalData.links.github}
@@ -104,11 +92,11 @@ function App() {
                 rel="noreferrer"
                 className="nav-icon-btn"
                 title="GitHub (@Misians)"
+                aria-label="GitHub (@Misians)"
               >
                 <Github size={18} />
               </a>
               <a href="#contato" className="nav-cta-btn">
-                <Send size={14} />
                 <span>Contato</span>
               </a>
               <button
@@ -135,7 +123,6 @@ function App() {
                     setMobileMenuOpen(false);
                   }}
                 >
-                  {item.icon}
                   <span>{item.label}</span>
                 </a>
               ))}
@@ -144,7 +131,6 @@ function App() {
                 className="mobile-nav-link highlight"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <Send size={15} />
                 <span>Entrar em Contato</span>
               </a>
             </div>
@@ -152,32 +138,23 @@ function App() {
         </div>
       </header>
 
-      <div className="container">
-        <main>
-          <Hero />
-          <TechStack />
-          <Projects />
-          <GithubActivity />
-          <Timeline />
-          <Publications />
-          <Contact />
-        </main>
+      <main>
+        <Hero />
+        <TechStack />
+        <Projects />
+        <GithubActivity />
+        <Timeline />
+        <Publications />
+        <Contact />
+      </main>
 
-        <footer
-          style={{
-            textAlign: 'center',
-            padding: '3rem 0',
-            color: '#64748b',
-            borderTop: '1px solid rgba(255,255,255,0.06)',
-            marginTop: '2rem',
-            fontSize: '0.9rem'
-          }}
-        >
+      <footer className="site-footer">
+        <div className="container">
           <p>
-            © {new Date().getFullYear()} {personalData.fullName} (@{personalData.handle}). Desenvolvido com React & Vite.
+            © {new Date().getFullYear()} {personalData.fullName} (@{personalData.handle}). Desenvolvido com React &amp; Vite.
           </p>
-        </footer>
-      </div>
+        </div>
+      </footer>
     </>
   );
 }

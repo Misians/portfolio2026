@@ -1,366 +1,303 @@
-import React, { useState } from 'react';
-import GlassCard from './GlassCard';
+import React, { useEffect, useState } from 'react';
 import { projectsData } from '../data/content';
-import { CheckCircle2, Sparkles, ExternalLink, Maximize2, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Images,
+  Layers,
+  X
+} from 'lucide-react';
+
+function getProjectSlides(project) {
+  if (project.gallery && project.gallery.length > 0) {
+    return project.gallery;
+  }
+  if (project.image) {
+    return [{ label: project.title, src: project.image }];
+  }
+  return [];
+}
 
 const Projects = () => {
   const categories = ['Todos', ...Array.from(new Set(projectsData.map((p) => p.category)))];
   const [selectedCategory, setSelectedCategory] = useState('Todos');
-  const [activeSlideByCard, setActiveSlideByCard] = useState({});
-  const [lightboxImage, setLightboxImage] = useState(null);
+  const [activeProject, setActiveProject] = useState(null);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
   const filteredProjects =
     selectedCategory === 'Todos'
       ? projectsData
       : projectsData.filter((p) => p.category === selectedCategory);
 
-  const getActiveImage = (project, idx) => {
-    if (project.gallery && project.gallery.length > 0) {
-      const selectedIdx = activeSlideByCard[idx] ?? 0;
-      return project.gallery[selectedIdx]?.src || project.image;
-    }
-    return project.image;
+  const openProjectModal = (project) => {
+    setActiveProject(project);
+    setActiveSlideIndex(0);
+  };
+
+  const closeProjectModal = () => {
+    setActiveProject(null);
+    setActiveSlideIndex(0);
+  };
+
+  const activeSlides = activeProject ? getProjectSlides(activeProject) : [];
+
+  useEffect(() => {
+    if (!activeProject) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        closeProjectModal();
+      } else if (event.key === 'ArrowRight' && activeSlides.length > 1) {
+        setActiveSlideIndex((prev) => (prev + 1) % activeSlides.length);
+      } else if (event.key === 'ArrowLeft' && activeSlides.length > 1) {
+        setActiveSlideIndex((prev) => (prev - 1 + activeSlides.length) % activeSlides.length);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeProject, activeSlides.length]);
+
+  const goPrevSlide = () => {
+    if (activeSlides.length <= 1) return;
+    setActiveSlideIndex((prev) => (prev - 1 + activeSlides.length) % activeSlides.length);
+  };
+
+  const goNextSlide = () => {
+    if (activeSlides.length <= 1) return;
+    setActiveSlideIndex((prev) => (prev + 1) % activeSlides.length);
   };
 
   return (
-    <section id="projects" style={{ padding: '5rem 0' }}>
-      <div className="section-header">
-        <span className="section-eyebrow">Portfólio Técnico & Visual</span>
-        <h2 className="section-title">Projetos em Destaque</h2>
-        <p className="section-subtitle">
-          Sistemas em produção, plataformas governamentais, robótica assistiva e aplicações Full Stack com prévias reais das telas.
-        </p>
-      </div>
+    <section id="projects" className="section-band section-projects">
+      <div className="container">
+        <div className="section-header">
+          <span className="section-eyebrow">Portfólio Visual</span>
+          <h2 className="section-title">Projetos em Destaque</h2>
+          <p className="section-subtitle">
+            Clique em qualquer projeto para abrir a galeria de telas, arquitetura e detalhes completos.
+          </p>
+        </div>
 
-      {/* Filtro por categoria */}
-      <div className="filter-tabs">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
-            onClick={() => setSelectedCategory(cat)}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-          gap: '1.75rem'
-        }}
-      >
-        {filteredProjects.map((project, index) => {
-          const currentImg = getActiveImage(project, index);
-          const activeTabIdx = activeSlideByCard[index] ?? 0;
-
-          return (
-            <GlassCard
-              key={index}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                borderColor: project.featured ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.08)'
-              }}
+        {/* Filtro por categoria */}
+        <div className="filter-tabs">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
+              onClick={() => setSelectedCategory(cat)}
             >
-              <div>
-                {currentImg && (
-                  <div style={{ marginBottom: '1.15rem' }}>
-                    <div
-                      onClick={() => setLightboxImage({ src: currentImg, title: project.title })}
-                      style={{
-                        position: 'relative',
-                        borderRadius: '14px',
-                        overflow: 'hidden',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
-                        background: '#0f172a',
-                        height: '205px',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      <img
-                        src={currentImg}
-                        alt={project.title}
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          objectPosition: 'top center',
-                          display: 'block',
-                          transition: 'transform 0.35s ease'
-                        }}
-                      />
-                      <span
-                        style={{
-                          position: 'absolute',
-                          bottom: '8px',
-                          right: '8px',
-                          background: 'rgba(15, 23, 42, 0.82)',
-                          color: '#e2e8f0',
-                          border: '1px solid rgba(255,255,255,0.15)',
-                          borderRadius: '8px',
-                          padding: '4px 8px',
-                          fontSize: '0.72rem',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          backdropFilter: 'blur(8px)'
-                        }}
-                      >
-                        <Maximize2 size={12} /> Ampliar
-                      </span>
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Cards minimalistas: apenas capa visual + título */}
+        <div className="projects-minimal-grid">
+          {filteredProjects.map((project, index) => {
+            const slides = getProjectSlides(project);
+            const coverSrc = slides[0]?.src;
+
+            return (
+              <button
+                key={`${project.title}-${index}`}
+                type="button"
+                className="project-minimal-card"
+                onClick={() => openProjectModal(project)}
+                aria-label={`Abrir detalhes do projeto ${project.title}`}
+              >
+                <div className="project-minimal-media">
+                  {coverSrc ? (
+                    <img
+                      src={coverSrc}
+                      alt={project.title}
+                      loading="lazy"
+                      className="project-minimal-img"
+                    />
+                  ) : (
+                    <div className="project-minimal-placeholder">
+                      <Layers size={28} />
+                      <span>{project.category}</span>
                     </div>
+                  )}
 
-                    {project.gallery && project.gallery.length > 1 && (
-                      <div
-                        style={{
-                          display: 'flex',
-                          gap: '0.4rem',
-                          marginTop: '0.55rem',
-                          flexWrap: 'wrap'
-                        }}
-                      >
-                        {project.gallery.map((g, gIdx) => (
-                          <button
-                            key={gIdx}
-                            type="button"
-                            onClick={() =>
-                              setActiveSlideByCard((prev) => ({ ...prev, [index]: gIdx }))
-                            }
-                            style={{
-                              padding: '0.22rem 0.65rem',
-                              borderRadius: '99px',
-                              fontSize: '0.72rem',
-                              fontWeight: 600,
-                              cursor: 'pointer',
-                              border:
-                                activeTabIdx === gIdx
-                                  ? '1px solid rgba(56, 189, 248, 0.6)'
-                                  : '1px solid rgba(255, 255, 255, 0.1)',
-                              background:
-                                activeTabIdx === gIdx
-                                  ? 'rgba(56, 189, 248, 0.18)'
-                                  : 'rgba(255, 255, 255, 0.04)',
-                              color: activeTabIdx === gIdx ? '#38bdf8' : '#94a3b8'
-                            }}
-                          >
-                            {g.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
+                  {slides.length > 1 && (
+                    <span className="project-photo-count">
+                      <Images size={13} />
+                      {slides.length} fotos
+                    </span>
+                  )}
 
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    marginBottom: '0.85rem',
-                    flexWrap: 'wrap'
-                  }}
-                >
-                  <span
-                    style={{
-                      background: 'rgba(56, 189, 248, 0.12)',
-                      color: '#38bdf8',
-                      border: '1px solid rgba(56, 189, 248, 0.25)',
-                      padding: '0.25rem 0.75rem',
-                      borderRadius: '99px',
-                      fontSize: '0.78rem',
-                      fontWeight: 600
-                    }}
-                  >
-                    {project.category}
-                  </span>
-
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      fontSize: '0.75rem',
-                      color: project.featured ? '#34d399' : '#94a3b8',
-                      fontFamily: "'JetBrains Mono', monospace"
-                    }}
-                  >
-                    {project.featured && <Sparkles size={13} />}
-                    {project.status}
+                  <span className="project-hover-cue" aria-hidden="true">
+                    <ArrowUpRight size={17} />
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.22rem', color: '#f8fafc', marginBottom: '0.6rem' }}>
-                  {project.title}
+                <div className="project-minimal-footer">
+                  <h3 className="project-minimal-title">{project.title}</h3>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Modal Completo com Galeria Multi-fotos */}
+      {activeProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          className="project-modal-backdrop"
+          onClick={closeProjectModal}
+        >
+          <div className="project-modal-dialog" onClick={(e) => e.stopPropagation()}>
+            {/* Cabeçalho do Modal */}
+            <div className="project-modal-header">
+              <div className="project-modal-badges">
+                <span className="project-modal-cat">{activeProject.category}</span>
+                <span className="project-modal-status">{activeProject.status}</span>
+              </div>
+              <button
+                type="button"
+                className="project-modal-close"
+                onClick={closeProjectModal}
+                aria-label="Fechar modal do projeto"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="project-modal-body">
+              {/* Galeria de Várias Fotos */}
+              {activeSlides.length > 0 && (
+                <div className="project-modal-gallery">
+                  <div className="project-modal-stage">
+                    <img
+                      src={activeSlides[activeSlideIndex]?.src}
+                      alt={`${activeProject.title} — ${activeSlides[activeSlideIndex]?.label || ''}`}
+                      className="project-modal-main-img"
+                    />
+
+                    {activeSlides.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          className="gallery-nav-btn prev"
+                          onClick={goPrevSlide}
+                          aria-label="Foto anterior"
+                        >
+                          <ChevronLeft size={22} />
+                        </button>
+                        <button
+                          type="button"
+                          className="gallery-nav-btn next"
+                          onClick={goNextSlide}
+                          aria-label="Próxima foto"
+                        >
+                          <ChevronRight size={22} />
+                        </button>
+                      </>
+                    )}
+
+                    <div className="gallery-caption-bar">
+                      <span className="gallery-caption-label">
+                        {activeSlides[activeSlideIndex]?.label || activeProject.title}
+                      </span>
+                      {activeSlides.length > 1 && (
+                        <span className="gallery-caption-counter">
+                          {activeSlideIndex + 1} / {activeSlides.length}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Miniaturas clicáveis quando há múltiplas fotos */}
+                  {activeSlides.length > 1 && (
+                    <div className="gallery-thumbs" role="tablist" aria-label="Fotos do projeto">
+                      {activeSlides.map((slide, idx) => (
+                        <button
+                          key={slide.src + idx}
+                          type="button"
+                          role="tab"
+                          aria-selected={activeSlideIndex === idx}
+                          className={`gallery-thumb-btn ${activeSlideIndex === idx ? 'active' : ''}`}
+                          onClick={() => setActiveSlideIndex(idx)}
+                        >
+                          <img src={slide.src} alt={slide.label} />
+                          <span>{slide.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Detalhes do Projeto */}
+              <div className="project-modal-info">
+                <h3 id="project-modal-title" className="project-modal-title">
+                  {activeProject.title}
                 </h3>
 
-                <p style={{ color: '#94a3b8', fontSize: '0.92rem', marginBottom: '1rem' }}>
-                  {project.desc}
-                </p>
+                <p className="project-modal-desc">{activeProject.desc}</p>
 
-                {project.highlights && project.highlights.length > 0 && (
-                  <ul
-                    style={{
-                      listStyle: 'none',
-                      padding: 0,
-                      margin: '0 0 1.2rem 0',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.45rem'
-                    }}
-                  >
-                    {project.highlights.map((item, idx) => (
-                      <li
-                        key={idx}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          gap: '0.5rem',
-                          fontSize: '0.84rem',
-                          color: '#cbd5e1'
-                        }}
-                      >
-                        <CheckCircle2
-                          size={15}
-                          color="#38bdf8"
-                          style={{ flexShrink: 0, marginTop: '3px' }}
-                        />
+                {activeProject.highlights && activeProject.highlights.length > 0 && (
+                  <ul className="project-modal-highlights">
+                    {activeProject.highlights.map((item, idx) => (
+                      <li key={idx}>
+                        <CheckCircle2 size={16} className="project-highlight-icon" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 )}
-              </div>
 
-              <div>
-                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                  {project.tags.map((tag, i) => (
+                <div className="project-modal-tags">
+                  {activeProject.tags.map((tag, i) => (
                     <span key={i} className="tech-chip">
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                {(project.link || project.liveUrl) && (
-                  <div
-                    style={{
-                      marginTop: '1.15rem',
-                      paddingTop: '0.9rem',
-                      borderTop: '1px solid rgba(255,255,255,0.06)',
-                      display: 'flex',
-                      gap: '1rem',
-                      flexWrap: 'wrap',
-                      alignItems: 'center',
-                      justifyContent: 'space-between'
-                    }}
-                  >
-                    {project.liveUrl && (
+                {(activeProject.liveUrl || activeProject.link) && (
+                  <div className="project-modal-actions">
+                    {activeProject.liveUrl && (
                       <a
-                        href={project.liveUrl}
+                        href={activeProject.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          color: '#34d399',
-                          textDecoration: 'none',
-                          fontSize: '0.86rem',
-                          fontWeight: 700
-                        }}
+                        className="btn-primary"
                       >
-                        Demo Online <ExternalLink size={14} />
+                        <span>Demo Online</span>
+                        <ExternalLink size={15} />
                       </a>
                     )}
-                    {project.link && (
+                    {activeProject.link && (
                       <a
-                        href={project.link}
+                        href={activeProject.link}
                         target="_blank"
                         rel="noreferrer"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          color: '#38bdf8',
-                          textDecoration: 'none',
-                          fontSize: '0.86rem',
-                          fontWeight: 600
-                        }}
+                        className="btn-secondary"
                       >
-                        Repositório GitHub <ExternalLink size={14} />
+                        <span>Ver Repositório</span>
+                        <ExternalLink size={15} />
                       </a>
                     )}
                   </div>
                 )}
               </div>
-            </GlassCard>
-          );
-        })}
-      </div>
-
-      {lightboxImage && (
-        <div
-          onClick={() => setLightboxImage(null)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(2, 6, 23, 0.88)',
-            backdropFilter: 'blur(10px)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '2rem'
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: '1120px',
-              width: '100%',
-              background: '#0f172a',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
-              borderRadius: '18px',
-              overflow: 'hidden',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.6)'
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '1rem 1.25rem',
-                borderBottom: '1px solid rgba(255,255,255,0.08)'
-              }}
-            >
-              <strong style={{ color: '#f8fafc', fontSize: '1rem' }}>{lightboxImage.title}</strong>
-              <button
-                type="button"
-                onClick={() => setLightboxImage(null)}
-                style={{
-                  background: 'rgba(255,255,255,0.08)',
-                  border: 'none',
-                  color: '#f8fafc',
-                  borderRadius: '8px',
-                  padding: '6px',
-                  cursor: 'pointer',
-                  display: 'flex'
-                }}
-              >
-                <X size={18} />
-              </button>
             </div>
-            <img
-              src={lightboxImage.src}
-              alt={lightboxImage.title}
-              style={{ width: '100%', maxHeight: '80vh', objectFit: 'contain', display: 'block' }}
-            />
           </div>
         </div>
       )}

@@ -1,11 +1,12 @@
 import React from 'react';
 import GlassCard from './GlassCard';
 import { personalData } from '../data/content';
-import { Mail, Github, Gitlab, BookOpen, ExternalLink } from 'lucide-react';
+import { Mail, BookOpen, ExternalLink } from 'lucide-react';
 
 const Contact = () => {
   return (
-    <section id="contato" style={{ padding: '5rem 0 3rem' }}>
+    <section id="contato" className="section-band section-contact">
+      <div className="container">
       <GlassCard
         style={{
           textAlign: 'center',
@@ -47,7 +48,7 @@ const Contact = () => {
             rel="noreferrer"
             className="btn-secondary"
           >
-            <Github size={18} /> GitHub (@Misians)
+            GitHub (@Misians) <ExternalLink size={14} />
           </a>
           <a
             href={personalData.links.gitlab}
@@ -55,7 +56,7 @@ const Contact = () => {
             rel="noreferrer"
             className="btn-secondary"
           >
-            <Gitlab size={18} /> GitLab (@artemisiakmds)
+            GitLab (@artemisiakmds) <ExternalLink size={14} />
           </a>
           <a
             href={personalData.links.researchgate}
@@ -67,6 +68,7 @@ const Contact = () => {
           </a>
         </div>
       </GlassCard>
+      </div>
     </section>
   );
 };

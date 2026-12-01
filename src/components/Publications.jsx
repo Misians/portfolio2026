@@ -5,7 +5,8 @@ import { BookOpen, ExternalLink, Award } from 'lucide-react';
 
 const Publications = () => {
   return (
-    <section id="publicacoes" style={{ padding: '5rem 0' }}>
+    <section id="publicacoes" className="section-band section-publications">
+      <div className="container">
       <div className="section-header">
         <span className="section-eyebrow">Produção Científica</span>
         <h2 className="section-title">Pesquisa & Publicações</h2>
@@ -105,6 +106,7 @@ const Publications = () => {
             <BookOpen size={18} /> Ver Perfil Completo no ORCID (0009-0000-9724-4930)
           </a>
         </div>
+      </div>
       </div>
     </section>
   );

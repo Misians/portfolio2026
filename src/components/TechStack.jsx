@@ -4,7 +4,8 @@ import { skills } from '../data/content';
 
 const TechStack = () => {
   return (
-    <section id="tech" style={{ padding: '5rem 0' }}>
+    <section id="tech" className="section-band section-tech">
+      <div className="container">
       <div className="section-header">
         <span className="section-eyebrow">Stack & Competências</span>
         <h2 className="section-title">Tecnologias & Ferramentas</h2>
@@ -68,6 +69,7 @@ const TechStack = () => {
             </div>
           </GlassCard>
         ))}
+      </div>
       </div>
     </section>
   );

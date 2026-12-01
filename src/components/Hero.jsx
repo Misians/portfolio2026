@@ -3,7 +3,6 @@ import { personalData } from '../data/content';
 import {
   ArrowRight,
   Printer,
-  Github,
   BookOpen,
   Mail,
   MapPin,
@@ -13,7 +12,8 @@ import {
   BrainCircuit,
   Sparkles,
   Award,
-  Layers
+  Layers,
+  ExternalLink
 } from 'lucide-react';
 import profile3 from '../assets/profile3.jpg';
 import profile1 from '../assets/profile.jpg';
@@ -42,7 +42,8 @@ const Hero = () => {
   const [activePhoto, setActivePhoto] = useState(0);
 
   return (
-    <section className="hero-section" id="sobre">
+    <section className="section-band section-hero hero-section" id="sobre">
+      <div className="container">
       {/* Grid Principal do Sobre */}
       <div className="hero-container">
         {/* Coluna Esquerda: Apresentação + Bento de Pilares */}
@@ -92,8 +93,8 @@ const Hero = () => {
               rel="noreferrer"
               className="btn-secondary"
             >
-              <Github size={18} />
               <span>GitHub</span>
+              <ExternalLink size={15} />
             </a>
             <a
               href={personalData.links.orcid}
@@ -202,6 +203,7 @@ const Hero = () => {
             <div className="stat-detail">{item.detail}</div>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );
