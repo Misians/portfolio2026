@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { publicationsData, personalData } from '../data/content';
+import { useLanguage } from '../i18n/useLanguage';
 import {
   Award,
   BookOpen,
@@ -11,16 +11,20 @@ import {
 } from 'lucide-react';
 
 const Publications = () => {
-  const [selectedPub, setSelectedPub] = useState(null);
+  const { t, content } = useLanguage();
+  const [selectedPubIndex, setSelectedPubIndex] = useState(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
-  const openPub = (pub) => {
-    setSelectedPub(pub);
+  const selectedPub =
+    selectedPubIndex !== null ? content.publications[selectedPubIndex] || null : null;
+
+  const openPub = (idx) => {
+    setSelectedPubIndex(idx);
     setActiveSlideIndex(0);
   };
 
   const closePub = () => {
-    setSelectedPub(null);
+    setSelectedPubIndex(null);
     setActiveSlideIndex(0);
   };
 
@@ -57,54 +61,46 @@ const Publications = () => {
     <section id="publicacoes" className="section-band section-publications">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Estante Científica</span>
-          <h2 className="section-title">Pesquisa &amp; Publicações</h2>
-          <p className="section-subtitle">
-            Artigos publicados em periódicos e aceitos em conferências internacionais — clique em qualquer capa para ler os detalhes, DOI e carta de aceite.
-          </p>
+          <span className="section-eyebrow">{t.publications.eyebrow}</span>
+          <h2 className="section-title">{t.publications.title}</h2>
+          <p className="section-subtitle">{t.publications.subtitle}</p>
         </div>
 
-        {/* Vitrine em formato de Livraria / Estante de Periódicos */}
         <div className="bookstore-showcase">
           <div className="bookstore-shelf-grid">
-            {publicationsData.map((pub, index) => (
+            {content.publications.map((pub, index) => (
               <div key={index} className="bookstore-slot">
                 <button
                   type="button"
                   className="book-volume"
-                  onClick={() => openPub(pub)}
-                  aria-label={`Abrir detalhes da publicação ${pub.title}`}
+                  onClick={() => openPub(index)}
+                  aria-label={t.publications.openDetails(pub.title)}
                   style={{ '--book-accent': pub.accentColor || '#38bdf8' }}
                 >
                   <div className="book-cover-stage">
-                    {/* Lombada física simulada na borda esquerda */}
                     <span className="book-spine-crease" aria-hidden="true" />
-                    {/* Borda de folhas na lateral direita */}
                     <span className="book-page-edges" aria-hidden="true" />
 
                     <img
                       src={pub.cover}
-                      alt={`Capa de ${pub.title}`}
+                      alt={t.publications.coverAlt(pub.title)}
                       loading="lazy"
                       className="book-cover-img"
                     />
 
-                    {/* Etiqueta discreta no topo (Ano + Revista) */}
                     <span className="book-ribbon">
                       {pub.shortVenue || pub.venue} · {pub.year}
                     </span>
 
                     {pub.gallery && pub.gallery.length > 1 && (
                       <span className="book-acceptance-pill">
-                        <FileCheck2 size={12} /> Aceite
+                        <FileCheck2 size={12} /> {t.publications.acceptedBadge}
                       </span>
                     )}
                   </div>
 
-                  {/* Prateleira física logo abaixo da capa */}
                   <span className="bookshelf-ledge" aria-hidden="true" />
 
-                  {/* Plaqueta limpa abaixo da estante */}
                   <div className="book-plaque">
                     <span className="book-plaque-status">{pub.status}</span>
                     <h3 className="book-plaque-title">{pub.title}</h3>
@@ -117,17 +113,16 @@ const Publications = () => {
 
         <div style={{ textAlign: 'center', marginTop: '2.75rem' }}>
           <a
-            href={personalData.links.orcid}
+            href={content.personal.links.orcid}
             target="_blank"
             rel="noreferrer"
             className="btn-secondary"
           >
-            <BookOpen size={17} /> Ver Perfil Completo no ORCID (0009-0000-9724-4930)
+            <BookOpen size={17} /> {t.publications.orcidBtn}
           </a>
         </div>
       </div>
 
-      {/* Modal de Leitura da Publicação */}
       {selectedPub && (
         <div
           role="dialog"
@@ -143,20 +138,21 @@ const Publications = () => {
                   <Award size={13} style={{ marginRight: '5px', verticalAlign: '-2px' }} />
                   {selectedPub.venue}
                 </span>
-                <span className="project-modal-status">{selectedPub.status} · {selectedPub.year}</span>
+                <span className="project-modal-status">
+                  {selectedPub.status} · {selectedPub.year}
+                </span>
               </div>
               <button
                 type="button"
                 className="project-modal-close"
                 onClick={closePub}
-                aria-label="Fechar detalhes da publicação"
+                aria-label={t.publications.closeModal}
               >
                 <X size={20} />
               </button>
             </div>
 
             <div className="pub-modal-grid">
-              {/* Esquerda: Capa / Print da Revista ou Carta de Aceite */}
               <div className="pub-modal-preview">
                 <div className="pub-modal-stage">
                   <img
@@ -173,7 +169,7 @@ const Publications = () => {
                         onClick={() =>
                           setActiveSlideIndex((prev) => (prev - 1 + slides.length) % slides.length)
                         }
-                        aria-label="Página anterior"
+                        aria-label={t.publications.prevPage}
                       >
                         <ChevronLeft size={20} />
                       </button>
@@ -181,7 +177,7 @@ const Publications = () => {
                         type="button"
                         className="gallery-nav-btn next"
                         onClick={() => setActiveSlideIndex((prev) => (prev + 1) % slides.length)}
-                        aria-label="Próxima página"
+                        aria-label={t.publications.nextPage}
                       >
                         <ChevronRight size={20} />
                       </button>
@@ -190,7 +186,7 @@ const Publications = () => {
                 </div>
 
                 {slides.length > 1 && (
-                  <div className="pub-slide-tabs" role="tablist" aria-label="Documentos da publicação">
+                  <div className="pub-slide-tabs" role="tablist" aria-label={t.publications.docsAria}>
                     {slides.map((slide, idx) => (
                       <button
                         key={slide.src + idx}
@@ -207,7 +203,6 @@ const Publications = () => {
                 )}
               </div>
 
-              {/* Direita: Ficha Bibliográfica */}
               <div className="pub-modal-details">
                 {selectedPub.doi && <span className="pub-doi-tag">{selectedPub.doi}</span>}
                 <h3 id="pub-modal-title" className="project-modal-title">
@@ -232,12 +227,12 @@ const Publications = () => {
                       rel="noreferrer"
                       className="btn-primary"
                     >
-                      <span>Acessar Publicação</span>
+                      <span>{t.publications.accessPub}</span>
                       <ExternalLink size={15} />
                     </a>
                   )}
                   <a
-                    href={personalData.links.orcid}
+                    href={content.personal.links.orcid}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-secondary"

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { projectsData } from '../data/content';
+import { useLanguage } from '../i18n/useLanguage';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -21,24 +21,30 @@ function getProjectSlides(project) {
   return [];
 }
 
+const CATEGORY_KEYS = ['all', 'iot', 'web', 'backend'];
+
 const Projects = () => {
-  const categories = ['Todos', ...Array.from(new Set(projectsData.map((p) => p.category)))];
-  const [selectedCategory, setSelectedCategory] = useState('Todos');
-  const [activeProject, setActiveProject] = useState(null);
+  const { t, content } = useLanguage();
+  const [selectedCategoryKey, setSelectedCategoryKey] = useState('all');
+  const [activeProjectIndex, setActiveProjectIndex] = useState(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
+  const projectsWithIndex = content.projects.map((p, idx) => ({ ...p, _idx: idx }));
   const filteredProjects =
-    selectedCategory === 'Todos'
-      ? projectsData
-      : projectsData.filter((p) => p.category === selectedCategory);
+    selectedCategoryKey === 'all'
+      ? projectsWithIndex
+      : projectsWithIndex.filter((p) => p.categoryKey === selectedCategoryKey);
 
-  const openProjectModal = (project) => {
-    setActiveProject(project);
+  const activeProject =
+    activeProjectIndex !== null ? content.projects[activeProjectIndex] || null : null;
+
+  const openProjectModal = (idx) => {
+    setActiveProjectIndex(idx);
     setActiveSlideIndex(0);
   };
 
   const closeProjectModal = () => {
-    setActiveProject(null);
+    setActiveProjectIndex(null);
     setActiveSlideIndex(0);
   };
 
@@ -81,40 +87,38 @@ const Projects = () => {
     <section id="projects" className="section-band section-projects">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Portfólio Visual</span>
-          <h2 className="section-title">Projetos em Destaque</h2>
-          <p className="section-subtitle">
-            Clique em qualquer projeto para abrir a galeria de telas, arquitetura e detalhes completos.
-          </p>
+          <span className="section-eyebrow">{t.projects.eyebrow}</span>
+          <h2 className="section-title">{t.projects.title}</h2>
+          <p className="section-subtitle">{t.projects.subtitle}</p>
         </div>
 
-        {/* Filtro por categoria */}
+        {/* Category filter */}
         <div className="filter-tabs">
-          {categories.map((cat) => (
+          {CATEGORY_KEYS.map((key) => (
             <button
-              key={cat}
+              key={key}
               type="button"
-              className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
-              onClick={() => setSelectedCategory(cat)}
+              className={`filter-btn ${selectedCategoryKey === key ? 'active' : ''}`}
+              onClick={() => setSelectedCategoryKey(key)}
             >
-              {cat}
+              {content.projectCategories[key]}
             </button>
           ))}
         </div>
 
-        {/* Cards minimalistas: apenas capa visual + título */}
+        {/* Minimalist cards */}
         <div className="projects-minimal-grid">
-          {filteredProjects.map((project, index) => {
+          {filteredProjects.map((project) => {
             const slides = getProjectSlides(project);
             const coverSrc = slides[0]?.src;
 
             return (
               <button
-                key={`${project.title}-${index}`}
+                key={project._idx}
                 type="button"
                 className="project-minimal-card"
-                onClick={() => openProjectModal(project)}
-                aria-label={`Abrir detalhes do projeto ${project.title}`}
+                onClick={() => openProjectModal(project._idx)}
+                aria-label={t.projects.openDetails(project.title)}
               >
                 <div className="project-minimal-media">
                   {coverSrc ? (
@@ -134,7 +138,7 @@ const Projects = () => {
                   {slides.length > 1 && (
                     <span className="project-photo-count">
                       <Images size={13} />
-                      {slides.length} fotos
+                      {t.projects.photosCount(slides.length)}
                     </span>
                   )}
 
@@ -152,7 +156,7 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Modal Completo com Galeria Multi-fotos */}
+      {/* Multi-photo modal */}
       {activeProject && (
         <div
           role="dialog"
@@ -162,7 +166,6 @@ const Projects = () => {
           onClick={closeProjectModal}
         >
           <div className="project-modal-dialog" onClick={(e) => e.stopPropagation()}>
-            {/* Cabeçalho do Modal */}
             <div className="project-modal-header">
               <div className="project-modal-badges">
                 <span className="project-modal-cat">{activeProject.category}</span>
@@ -172,14 +175,13 @@ const Projects = () => {
                 type="button"
                 className="project-modal-close"
                 onClick={closeProjectModal}
-                aria-label="Fechar modal do projeto"
+                aria-label={t.projects.closeModal}
               >
                 <X size={20} />
               </button>
             </div>
 
             <div className="project-modal-body">
-              {/* Galeria de Várias Fotos */}
               {activeSlides.length > 0 && (
                 <div className="project-modal-gallery">
                   <div className="project-modal-stage">
@@ -195,7 +197,7 @@ const Projects = () => {
                           type="button"
                           className="gallery-nav-btn prev"
                           onClick={goPrevSlide}
-                          aria-label="Foto anterior"
+                          aria-label={t.projects.prevPhoto}
                         >
                           <ChevronLeft size={22} />
                         </button>
@@ -203,7 +205,7 @@ const Projects = () => {
                           type="button"
                           className="gallery-nav-btn next"
                           onClick={goNextSlide}
-                          aria-label="Próxima foto"
+                          aria-label={t.projects.nextPhoto}
                         >
                           <ChevronRight size={22} />
                         </button>
@@ -222,9 +224,8 @@ const Projects = () => {
                     </div>
                   </div>
 
-                  {/* Miniaturas clicáveis quando há múltiplas fotos */}
                   {activeSlides.length > 1 && (
-                    <div className="gallery-thumbs" role="tablist" aria-label="Fotos do projeto">
+                    <div className="gallery-thumbs" role="tablist" aria-label={t.projects.galleryAria}>
                       {activeSlides.map((slide, idx) => (
                         <button
                           key={slide.src + idx}
@@ -243,7 +244,6 @@ const Projects = () => {
                 </div>
               )}
 
-              {/* Detalhes do Projeto */}
               <div className="project-modal-info">
                 <h3 id="project-modal-title" className="project-modal-title">
                   {activeProject.title}
@@ -279,7 +279,7 @@ const Projects = () => {
                         rel="noreferrer"
                         className="btn-primary"
                       >
-                        <span>Demo Online</span>
+                        <span>{t.projects.liveDemo}</span>
                         <ExternalLink size={15} />
                       </a>
                     )}
@@ -290,7 +290,7 @@ const Projects = () => {
                         rel="noreferrer"
                         className="btn-secondary"
                       >
-                        <span>Ver Repositório</span>
+                        <span>{t.projects.viewRepo}</span>
                         <ExternalLink size={15} />
                       </a>
                     )}
