@@ -24,7 +24,7 @@ export const personalData = {
   aboutPillars: [
     {
       title: "Full Stack & RPA Freelancer",
-      desc: "Arquitetura Front-End para o setor público (SETHAS/RN) e engenharia Back-End/RPA como freelancer internacional (Artbiz)."
+      desc: "Arquitetura Front-End para o setor público (SETHAS/RN) e engenharia Back-End/RPA como freelancer internacional (Empresa Privada)."
     },
     {
       title: "Robótica Social & IoT",
@@ -115,7 +115,7 @@ export const timelineData = [
   {
     year: "2025 — 2026",
     role: "Engenheira de Software Back-End & Automação RPA (Freelancer)",
-    org: "Artbiz (Mercado Segurador Europeu)",
+    org: "Empresa Privada (Mercado Segurador Europeu)",
     type: "Freelancer • Internacional",
     desc: "Atuação como freelancer no desenvolvimento e manutenção de API de simulação e emissão em FastAPI, PostgreSQL e Docker. Orquestração paralela de robôs (Selenium Grid, Playwright e Skyvern com visão + LLM via Ollama) integrando múltiplas seguradoras europeias para cotação e emissão automatizada de apólices.",
     tags: ["Freelancer", "FastAPI", "Python", "Playwright", "Selenium Grid", "Ollama LLM", "PostgreSQL", "Docker"]
@@ -238,23 +238,27 @@ export const publicationsData = [
 
 export const projectsData = [
   {
-    title: "Roboldo — Ecossistema de Robótica Social & CAA",
+    title: "Roboldo — RoboControl Studio v4.0 & Robótica Social",
     category: "IoT & Robótica",
     featured: true,
-    status: "TCC & Mestrado",
-    image: "projects/roboldo-quiz.png",
+    status: "TCC & Mestrado • LAR/UERN",
+    image: "projects/roboldo-studio-bracos.png",
     gallery: [
-      { label: "Quiz Assistivo", src: "projects/roboldo-quiz.png" },
+      { label: "Braços Articulados 3-DoF", src: "projects/roboldo-studio-bracos.png" },
+      { label: "Painel & Simulador 3D", src: "projects/roboldo-studio-inicio.png" },
+      { label: "Cabeça DWIN & Pescoço", src: "projects/roboldo-studio-cabeca.png" },
+      { label: "Sequenciador de Scripts", src: "projects/roboldo-studio-scripts.png" },
+      { label: "Quiz Assistivo (CAA)", src: "projects/roboldo-quiz.png" },
       { label: "Desafio Ciências", src: "projects/roboldo-start.png" }
     ],
-    desc: "Prancha de Comunicação Alternativa e Aumentativa (PECS) e jogo educativo gamificado integrados ao robô social Roboldo (ESP32, braço robótico e matriz expressiva). Conta com controle via UDP/MQTT/Django e síntese de voz neural em português (Piper TTS / ONNX) para apoio terapêutico e educacional no TEA.",
+    desc: "Ecossistema do robô social Roboldo (LAR/UERN), agora equipado com o RoboControl Studio v4.0 (Glass Edition): IDE web para configuração e movimentação dos braços articulados 3-DoF (6 ângulos em tempo real e 8 coreografias), cabeça DWIN com pescoço 2-DoF, simulador 3D flutuante, sequenciador de scripts e prancha assistiva (CAA/PECS) com síntese de voz neural offline (Piper TTS).",
     highlights: [
-      "Integração em tempo real entre app Flutter, pacotes UDP/MQTT, controlador Python e microcontrolador ESP32",
-      "Expressões faciais reativas do Roboldo e síntese de voz neural offline (Piper TTS pt-BR)"
+      "Controle Dual-ESP32 via Web Serial API com ajuste manual dos 6 servomotores dos braços 3-DoF, espelhamento e coreografias prontas",
+      "Simulador 3D interativo sincronizado em tempo real, linha do tempo de scripts, acessibilidade (PT/EN/ES, VLibras) e voz neural Piper TTS"
     ],
-    tags: ["Flutter", "ESP32", "C++", "Python", "Piper TTS (ONNX)", "UDP / MQTT", "TEA / PECS"],
-    liveUrl: "https://misians.github.io/Roboldo-Game-Perguntas-e-Respostas/",
-    link: "https://github.com/Misians/Roboldo-Game-Perguntas-e-Respostas"
+    tags: ["Web Serial API", "ESP32 Dual", "Cinemática 3-DoF", "Simulador 3D", "Piper TTS (ONNX)", "Flutter", "TEA / PECS"],
+    liveUrl: "https://roboldo-uern.github.io/RoboControl-Studio/",
+    link: "https://github.com/ROBOLDO-UERN/RoboControl-Studio"
   },
   {
     title: "Inventário LAR — Gestão de Laboratório de Robótica",
@@ -297,23 +301,26 @@ export const projectsData = [
     link: "https://github.com/Misians/Gamificar-Para-Incluir"
   },
   {
-    title: "SO Docente Hub — Plataforma de Sistemas Operacionais",
+    title: "SO Docente Hub — Repositório REA de Sistemas Operacionais",
     category: "Full Stack & Web",
     featured: true,
-    status: "Ensino Superior",
+    status: "Educação Aberta • REA",
     image: "projects/so-inicio.png",
     gallery: [
-      { label: "Início", src: "projects/so-inicio.png" },
-      { label: "Simulados ENADE", src: "projects/so-simulados.png" },
-      { label: "Banco de Questões", src: "projects/so-questoes.png" },
-      { label: "Pedagógico", src: "projects/so-pedagogica.png" }
+      { label: "Início & Lousa Interativa", src: "projects/so-inicio.png" },
+      { label: "Repositório REA", src: "projects/so-materiais.png" },
+      { label: "Simulados Interativos", src: "projects/so-simulados.png" },
+      { label: "Questões Comentadas", src: "projects/so-questoes.png" },
+      { label: "Guia REA & Licenças CC", src: "projects/so-guia-rea.png" },
+      { label: "Caderno Pedagógico", src: "projects/so-pedagogica.png" },
+      { label: "Ferramentas Abertas", src: "projects/so-ferramentas.png" }
     ],
-    desc: "Ambiente acadêmico interativo de apoio ao ensino de Sistemas Operacionais, reunindo gerador de simulados no padrão ENADE, banco de questões comentadas, acervo de materiais e trilha pedagógica.",
+    desc: "Plataforma e repositório de Recursos Educacionais Abertos (REA) para o ensino de Sistemas Operacionais, alinhada aos 5Rs da Educação Aberta (CC BY-SA 4.0). Reúne lousa interativa da ementa, dinâmicas e laboratórios exportáveis em Markdown/JSON, simulados com correção imediata questão a questão, guia de licenças Creative Commons e caderno pedagógico.",
     highlights: [
-      "Simulados interativos filtráveis por tópico (Processos, Threads, Memória Virtual, escalonamento e E/S)",
-      "Modo de impressão de provas e gerenciamento de estado com Zustand e React Query"
+      "Simulados interativos por assunto e estilo ENADE com marcação e feedback comentado a cada questão",
+      "Repositório REA com Thesaurus de sinônimos, verificação de compatibilidade CC, checklist docente e exportação editável (.md/.json)"
     ],
-    tags: ["React 19", "TypeScript", "Tailwind CSS", "Zustand", "React Query", "Vite"],
+    tags: ["React 19", "TypeScript", "Tailwind CSS", "REA / CC BY-SA 4.0", "Zustand", "React Query", "Vite"],
     liveUrl: "https://misians.github.io/Sistemas-Operacionais/",
     link: "https://github.com/Misians/Sistemas-Operacionais"
   },
@@ -339,14 +346,15 @@ export const projectsData = [
     status: "Portal de Pesquisa",
     image: "projects/site-abner-sobre.png",
     gallery: [
-      { label: "Sobre & Artigos (Light)", src: "projects/site-abner-sobre.png" },
-      { label: "Projetos LAR (Dark)", src: "projects/site-abner-projetos.png" },
-      { label: "Formação Acadêmica", src: "projects/site-abner-academico.png" }
+      { label: "Início & Perfil", src: "projects/site-abner-sobre.png" },
+      { label: "Laboratório LAR", src: "projects/site-abner-lar.png" },
+      { label: "Projetos de P&D", src: "projects/site-abner-projetos.png" },
+      { label: "Publicações Científicas", src: "projects/site-abner-academico.png" }
     ],
-    desc: "Site profissional bilíngue (PT/EN) e com suporte a temas claro/escuro desenvolvido para o coordenador do Laboratório de Aprendizagem Robótica da UERN, destacando projetos de P&D e publicações.",
+    desc: "Site acadêmico editorial bilíngue (PT/EN) e com temas claro/escuro desenvolvido para o coordenador do Laboratório de Aprendizagem e Robótica (LAR/UERN), destacando linhas de pesquisa, projetos, publicações com exportação BibTeX e trajetória acadêmica.",
     highlights: [
-      "Alternância instantânea de idioma (Context API PT/EN) e tema visual (Glassmorphism Light & Dark)",
-      "Galeria de projetos em Robótica Educacional (CellBots), Visão Computacional e Navegação Autônoma"
+      "Alternância instantânea de idioma (PT/EN), tema claro/escuro e filtros interativos de projetos e publicações",
+      "Destaque para o Laboratório LAR, Roboldo & CellBots, Visão Computacional e exportação rápida de citações BibTeX"
     ],
     tags: ["React", "TypeScript", "Vite", "Context API", "Bilingual PT/EN"],
     liveUrl: "https://misians.github.io/Site-Abner/",
@@ -462,7 +470,7 @@ export const projectsData = [
     title: "Simulation & Emission API — Automação RPA de Seguros",
     category: "Back-End & IA",
     featured: true,
-    status: "Freelancer • Artbiz",
+    status: "Freelancer • Empresa Privada",
     desc: "Projeto freelancer de engenharia Back-End e RPA para o mercado europeu: API de alta disponibilidade que realiza cotações simultâneas e emissão automatizada de apólices de seguro automóvel integrando múltiplas seguradoras.",
     highlights: [
       "Orquestração multi-thread de crawlers Selenium Grid, Playwright e agentes autônomos Skyvern (Visão + LLM)",

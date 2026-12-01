@@ -168,7 +168,7 @@ const Hero = () => {
               </div>
               <div>
                 <div className="floating-badge-title">Full Stack & RPA</div>
-                <div className="floating-badge-sub">SETHAS/RN • Artbiz Freelancer</div>
+                <div className="floating-badge-sub">SETHAS/RN • Empresa Privada</div>
               </div>
             </div>
           </div>
