@@ -46,7 +46,7 @@ export const personalData = {
   },
   highlights: [
     { value: "10+", label: "Sistemas & Projetos", detail: "Web, Mobile, RPA e IoT" },
-    { value: "3+", label: "Publicações Científicas", detail: "JBCS, HRI & Visão Computacional" },
+    { value: "5", label: "Publicações Científicas", detail: "Springer, JBCS, IEEE SBR & Revista FT" },
     { value: "M.Sc.", label: "Pós-Graduação", detail: "Mestranda em Ciência da Computação" },
     { value: "End-to-End", label: "Hardware à Nuvem", detail: "Full Stack, Embarcados & IA" }
   ],
@@ -148,31 +148,91 @@ export const timelineData = [
 
 export const publicationsData = [
   {
-    year: "2025",
-    title: "The Influence of Age, Gender, and Gaming Experience on Robot Control Interface: An Exploratory Study",
-    venue: "Journal of the Brazilian Computer Society (JBCS)",
-    authors: "Coautora • Laboratório de Aprendizagem Robótica (LAR/UERN)",
-    desc: "Estudo exploratório avaliando como fatores demográficos e experiência prévia com jogos influenciam a usabilidade e o desempenho em diferentes interfaces de controle robótico (dual-joystick, giroscópio mobile e controle PS5).",
-    tags: ["Interação Humano-Robô (HRI)", "Usabilidade", "Controle Robótico", "JBCS"],
-    link: "https://orcid.org/0009-0000-9724-4930"
+    year: "2026",
+    title: "Artificial Intelligence in Broadcasting: Public Trust and Misinformation Detection in Robotic News Presentation",
+    venue: "Springer — Journal of Intelligent & Robotic Systems",
+    shortVenue: "Springer JINT",
+    status: "Publicado • Open Access",
+    doi: "10.1007/s10846-026-02409-6",
+    authors: "Coautora • Artemísia Kimberlly Marques da Silva et al. (LAR/UERN)",
+    cover: "publications/springer-jint-2026.png",
+    gallery: [
+      { label: "Revista Springer Nature Link", src: "publications/springer-jint-2026.png" }
+    ],
+    accentColor: "#38bdf8",
+    desc: "Investigação experimental publicada na Springer Nature (Vol. 112, artigo 79) sobre confiança pública e detecção de desinformação em apresentações automatizadas de notícias conduzidas pelo robô social não-humanoide Roboldo.",
+    tags: ["Springer Nature", "Robótica Social", "Roboldo", "IA & Sociedade", "HRI"],
+    link: "https://doi.org/10.1007/s10846-026-02409-6"
   },
   {
-    year: "2025",
-    title: "Artificial Intelligence in Broadcasting: Public Trust and Misinformation Detection in Robotic News Presentation",
-    venue: "Pesquisa em Robótica Social & IA (LAR/UERN)",
-    authors: "Coautora • Artemísia Kimberlly Marques da Silva et al.",
-    desc: "Investigação experimental sobre a percepção de confiança pública e detecção de desinformação em apresentações automatizadas de notícias conduzidas pelo robô social não-humanoide Roboldo.",
-    tags: ["Robótica Social", "Roboldo", "IA & Sociedade", "HRI"],
-    link: "https://www.researchgate.net/search/publication?q=Artem%C3%ADsia+Kimberlly"
+    year: "2026",
+    title: "Low-Cost Tool for Generating Non-Verbal Gestures in Social Robots: A Case Study with Roboldo",
+    venue: "Brazilian Symposium on Robotics (SBR 2026 / IEEE)",
+    shortVenue: "SBR 2026 • IEEE",
+    status: "Aceito • 1ª Autora",
+    doi: "Paper #33332 • SBR 2026",
+    authors: "1ª Autora • Artemísia K. M. da Silva, Mateus da C. Furtado, Koorosh Aslansefat, Anderson A. de S. Souza & Raul B. Paradeda",
+    cover: "publications/sbr-2026-roboldo.png",
+    gallery: [
+      { label: "Capa do Artigo (Camera-Ready)", src: "publications/sbr-2026-roboldo.png" },
+      { label: "Carta de Aceite (SBR 2026)", src: "publications/sbr-2026-acceptance.png" }
+    ],
+    accentColor: "#a855f7",
+    desc: "Ferramenta de baixo custo com gêmeo digital em Python/OpenGL e comunicação Bluetooth via ESP32 para autoria e simulação de gestos não-verbais nos braços articulados impressos em 3D do robô social Roboldo.",
+    tags: ["SBR 2026", "Digital Twin", "Social Robotics", "ESP32", "Maker Education"],
+    link: "https://github.com/Misians/Controlador-Roboldo"
+  },
+  {
+    year: "2026",
+    title: "Semantic Perception Approaches in Socially Aware Robot Navigation: A Scoping Review",
+    venue: "Brazilian Symposium on Robotics (SBR 2026 / IEEE)",
+    shortVenue: "SBR 2026 • IEEE",
+    status: "Aceito • 1ª Autora",
+    doi: "Paper #33335 • SBR 2026",
+    authors: "1ª Autora • Artemísia K. M. da Silva, Maria Klara B. Sena, Koorosh Aslansefat, Anderson A. de S. Souza & Raul B. Paradeda",
+    cover: "publications/sbr-2026-san.png",
+    gallery: [
+      { label: "Capa do Artigo (Camera-Ready)", src: "publications/sbr-2026-san.png" },
+      { label: "Carta de Aceite (SBR 2026)", src: "publications/sbr-2026-acceptance.png" }
+    ],
+    accentColor: "#818cf8",
+    desc: "Revisão de escopo segundo o protocolo PRISMA-ScR mapeando 17 estudos primários do IEEE Xplore (2018–2026) sobre percepção semântica, sensores (RGB/LiDAR), proxêmica e modelos de navegação socialmente consciente (SAN).",
+    tags: ["SBR 2026", "Socially Aware Navigation", "Semantic Perception", "PRISMA-ScR", "HRI"],
+    link: "https://osf.io/6vuea/overview"
   },
   {
     year: "2026",
     title: "Classificação da Qualidade e Rastreabilidade Logística de Atum Utilizando Visão Computacional",
-    venue: "Revista FT — Ciências Exatas e Engenharias",
-    authors: "Coautora • Artemísia Kimberlly Marques da Silva et al.",
-    desc: "Proposta e validação de um pipeline baseado em redes neurais profundas (YOLO) e identificadores visuais para inspeção automatizada de qualidade e rastreabilidade na cadeia produtiva pesqueira.",
-    tags: ["Visão Computacional", "YOLO", "Rastreabilidade", "Indústria 4.0"],
-    link: "https://orcid.org/0009-0000-9724-4930"
+    venue: "Revista FT — Vol. 30, Ed. 157 (Ciências Exatas e Engenharias)",
+    shortVenue: "Revista FT",
+    status: "Publicado • 1ª Autora",
+    doi: "10.69849/jn8fqd45",
+    authors: "1ª Autora • Artemísia Kimberlly Marques da Silva et al.",
+    cover: "publications/revistaft-2026.png",
+    gallery: [
+      { label: "Página Oficial Revista FT", src: "publications/revistaft-2026.png" }
+    ],
+    accentColor: "#f59e0b",
+    desc: "Proposta e validação de um artefato baseado em Visão Computacional (YOLO), IoT e Edge Computing para inspeção automatizada de qualidade visual e rastreabilidade logística na cadeia produtiva do atum.",
+    tags: ["Visão Computacional", "YOLO", "IoT & Edge", "Rastreabilidade", "Indústria 4.0"],
+    link: "https://doi.org/10.69849/jn8fqd45"
+  },
+  {
+    year: "2025",
+    title: "The Influence of Age, Gender, and Gaming Experience on Robot Control Interface: An Exploratory Study",
+    venue: "Journal of the Brazilian Computer Society (JBCS — Vol. 31)",
+    shortVenue: "JBCS • SBC",
+    status: "Publicado • Open Access",
+    doi: "10.5753/jbcs.2025.4991",
+    authors: "Raul B. Paradeda, Artemísia Kimberlly Silva, Mateus da C. Furtado & Anderson A. Souza",
+    cover: "publications/jbcs-2025.png",
+    gallery: [
+      { label: "SBC OpenLib — JBCS", src: "publications/jbcs-2025.png" }
+    ],
+    accentColor: "#34d399",
+    desc: "Estudo exploratório publicado no JBCS (pp. 1212–1231) avaliando como idade, gênero e experiência prévia com jogos influenciam desempenho e usabilidade em interfaces de controle robótico (dual-joystick, giroscópio e PS5).",
+    tags: ["JBCS", "Interação Humano-Robô", "Usabilidade", "Controle Robótico"],
+    link: "https://doi.org/10.5753/jbcs.2025.4991"
   }
 ];
 
