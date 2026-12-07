@@ -118,7 +118,7 @@ const Hero = () => {
 
             <div className="hero-meta-bar">
               <span className="hero-meta-item">
-                <MapPin size={15} color="#38bdf8" />
+                <MapPin size={15} color="#ec4899" />
                 {personal.location}
               </span>
               <span className="hero-meta-divider">•</span>

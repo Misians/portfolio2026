@@ -75,7 +75,7 @@ const Publications = () => {
                   className="book-volume"
                   onClick={() => openPub(index)}
                   aria-label={t.publications.openDetails(pub.title)}
-                  style={{ '--book-accent': pub.accentColor || '#38bdf8' }}
+                  style={{ '--book-accent': pub.accentColor || '#ec4899' }}
                 >
                   <div className="book-cover-stage">
                     <span className="book-spine-crease" aria-hidden="true" />

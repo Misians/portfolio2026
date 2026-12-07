@@ -159,7 +159,7 @@ export const publicationsData = [
     gallery: [
       { label: "Revista Springer Nature Link", src: "publications/springer-jint-2026.png" }
     ],
-    accentColor: "#38bdf8",
+    accentColor: "#ec4899",
     desc: "Investigação experimental publicada na Springer Nature (Vol. 112, artigo 79) sobre confiança pública e detecção de desinformação em apresentações automatizadas de notícias conduzidas pelo robô social não-humanoide Roboldo.",
     tags: ["Springer Nature", "Robótica Social", "Roboldo", "IA & Sociedade", "HRI"],
     link: "https://doi.org/10.1007/s10846-026-02409-6"
@@ -195,7 +195,7 @@ export const publicationsData = [
       { label: "Capa do Artigo (Camera-Ready)", src: "publications/sbr-2026-san.png" },
       { label: "Carta de Aceite (SBR 2026)", src: "publications/sbr-2026-acceptance.png" }
     ],
-    accentColor: "#818cf8",
+    accentColor: "#f472b6",
     desc: "Revisão de escopo segundo o protocolo PRISMA-ScR mapeando 17 estudos primários do IEEE Xplore (2018–2026) sobre percepção semântica, sensores (RGB/LiDAR), proxêmica e modelos de navegação socialmente consciente (SAN).",
     tags: ["SBR 2026", "Socially Aware Navigation", "Semantic Perception", "PRISMA-ScR", "HRI"],
     link: "https://osf.io/6vuea/overview"

@@ -5,9 +5,9 @@ import { GitCommit, ExternalLink, Calendar, Star, GitFork } from 'lucide-react';
 
 const NEON_COLORS = [
   'rgba(255, 255, 255, 0.05)',
-  'rgba(56, 189, 248, 0.25)',
-  'rgba(56, 189, 248, 0.5)',
-  '#38bdf8',
+  'rgba(236, 72, 153, 0.25)',
+  'rgba(236, 72, 153, 0.5)',
+  '#ec4899',
   '#a855f7'
 ];
 
@@ -127,7 +127,7 @@ const GithubActivity = () => {
               href={content.personal.links.github}
               target="_blank"
               rel="noreferrer"
-              style={{ color: '#38bdf8', textDecoration: 'none', fontWeight: 600 }}
+              style={{ color: '#ec4899', textDecoration: 'none', fontWeight: 600 }}
             >
               @Misians
             </a>
@@ -205,7 +205,7 @@ const GithubActivity = () => {
                               backgroundColor: bg,
                               boxShadow:
                                 day.level >= 3
-                                  ? '0 0 8px rgba(56, 189, 248, 0.5)'
+                                  ? '0 0 8px rgba(236, 72, 153, 0.5)'
                                   : 'none'
                             }}
                             onMouseEnter={() => setHoveredDay(day)}
@@ -220,7 +220,7 @@ const GithubActivity = () => {
             ) : (
               <div style={{ overflowX: 'auto', padding: '1rem 0', textAlign: 'center' }}>
                 <img
-                  src="https://ghchart.rshah.org/38bdf8/Misians"
+                  src="https://ghchart.rshah.org/ec4899/Misians"
                   alt={t.github.fallbackImgAlt}
                   style={{ maxWidth: '100%', minWidth: '680px' }}
                 />
@@ -229,7 +229,7 @@ const GithubActivity = () => {
 
             <div className="gh-calendar-footer">
               <div className="gh-tooltip-status">
-                <Calendar size={14} color="#38bdf8" />
+                <Calendar size={14} color="#ec4899" />
                 {hoveredDay ? (
                   <span>
                     <strong>
@@ -261,7 +261,7 @@ const GithubActivity = () => {
           {recentRepos.length > 0 && (
             <div className="gh-recent-repos">
               <div className="gh-recent-title">
-                <GitCommit size={15} color="#38bdf8" />
+                <GitCommit size={15} color="#ec4899" />
                 <span>{t.github.recentReposTitle}</span>
               </div>
               <div className="gh-repos-grid">

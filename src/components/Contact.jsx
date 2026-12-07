@@ -16,8 +16,8 @@ const Contact = () => {
             textAlign: 'center',
             padding: '3.5rem 2rem',
             background:
-              'linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%)',
-            borderColor: 'rgba(56, 189, 248, 0.25)'
+              'linear-gradient(135deg, rgba(236, 72, 153, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%)',
+            borderColor: 'rgba(236, 72, 153, 0.25)'
           }}
         >
           <div className="contact-avatar-crest">

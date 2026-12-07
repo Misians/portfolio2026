@@ -13,10 +13,10 @@ import {
 } from 'lucide-react';
 
 const MILESTONE_VISUALS = [
-  { icon: <GraduationCap size={22} />, color: '#38bdf8', shortLabel: 'UERN • LAR' },
+  { icon: <GraduationCap size={22} />, color: '#ec4899', shortLabel: 'UERN • LAR' },
   { icon: <Bot size={22} />, color: '#a855f7', shortLabel: 'RPA & API' },
   { icon: <Building2 size={22} />, color: '#34d399', shortLabel: 'SETHAS / RN' },
-  { icon: <Cpu size={22} />, color: '#818cf8', shortLabel: 'UERN • IoT' },
+  { icon: <Cpu size={22} />, color: '#f472b6', shortLabel: 'UERN • IoT' },
   { icon: <Eye size={22} />, color: '#f59e0b', shortLabel: 'YOLO & UI/UX' }
 ];
 

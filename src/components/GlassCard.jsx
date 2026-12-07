@@ -19,8 +19,8 @@ const GlassCard = ({ children, className = "", style: customStyle = {} }) => {
       style={baseStyle}
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = "translateY(-5px)";
-        e.currentTarget.style.boxShadow = "0 14px 40px rgba(56, 189, 248, 0.12)";
-        e.currentTarget.style.borderColor = "rgba(56, 189, 248, 0.35)";
+        e.currentTarget.style.boxShadow = "0 14px 40px rgba(236, 72, 153, 0.12)";
+        e.currentTarget.style.borderColor = "rgba(236, 72, 153, 0.35)";
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = "translateY(0)";

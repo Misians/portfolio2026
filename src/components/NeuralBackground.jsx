@@ -33,11 +33,11 @@ const NeuralBackground = () => {
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    // Paleta de cores dos nós (Cyan, Roxo e Indigo)
+    // Paleta de cores dos nós (Rosa/Magenta, Roxo e Pink)
     const palette = [
-      { r: 56, g: 189, b: 248 },  // #38bdf8
+      { r: 236, g: 72, b: 153 },  // #ec4899
       { r: 168, g: 85, b: 247 },  // #a855f7
-      { r: 129, g: 140, b: 248 }, // #818cf8
+      { r: 244, g: 114, b: 182 }, // #f472b6
     ];
 
     const nodeCount = Math.min(Math.floor((width * height) / 16000), 85);
@@ -131,7 +131,7 @@ const NeuralBackground = () => {
             ctx.beginPath();
             ctx.moveTo(n1.x, n1.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.strokeStyle = `rgba(236, 72, 153, ${alpha})`;
             ctx.lineWidth = 1.1;
             ctx.stroke();
           }
